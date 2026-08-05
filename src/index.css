@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.tag-dmart {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+}
+
+.tag-dmart .font-sans {
+  font-family: Arial, Helvetica, 'Segoe UI', sans-serif;
+}
+
+/* Product name — wrap naturally, never clip mid-letter */
+.tag-product-name {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  display: block;
+  overflow: hidden;
+  max-height: 100%;
+}
+
+/* Off-screen but fully rendered — same DOM used for preview, print & PDF */
+.print-only-container {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 210mm;
+  pointer-events: none;
+}
+
+.print-container {
+  width: 210mm;
+  background: #ffffff;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide app UI — show only tag pages */
+  .app-shell > header,
+  .app-shell > main {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    pointer-events: auto !important;
+  }
+
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
