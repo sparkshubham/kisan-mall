@@ -1,6 +1,7 @@
 import { forwardRef, memo, useCallback, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 import type { Product, TagSettings } from '../types/Product';
+import { getTagsPerPage, isCompactLayout } from '../types/Product';
 import { chunkProducts } from '../utils/excel';
 import { TagGrid } from './TagGrid';
 
@@ -35,16 +36,17 @@ const PrintPage = memo(function PrintPage({
         boxSizing: 'border-box',
       }}
     >
-      <TagGrid products={pageProducts} settings={settings} compact={settings.layout > 2} />
+      <TagGrid products={pageProducts} settings={settings} compact={isCompactLayout(settings)} />
     </div>
   );
 });
 
 export const PreviewPages = forwardRef<HTMLDivElement, PreviewProps>(
   function PreviewPages({ products, settings }, ref) {
+    const tagsPerPage = getTagsPerPage(settings);
     const pages = useMemo(
-      () => chunkProducts(products, settings.layout),
-      [products, settings.layout],
+      () => chunkProducts(products, tagsPerPage),
+      [products, tagsPerPage],
     );
 
     return (
@@ -66,9 +68,10 @@ export function Preview({ products, settings }: PreviewProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const [zoom, setZoom] = useState(0.45);
 
+  const tagsPerPage = getTagsPerPage(settings);
   const pages = useMemo(
-    () => chunkProducts(products, settings.layout),
-    [products, settings.layout],
+    () => chunkProducts(products, tagsPerPage),
+    [products, tagsPerPage],
   );
 
   const totalPages = pages.length;
@@ -166,15 +169,15 @@ export function Preview({ products, settings }: PreviewProps) {
             <TagGrid
               products={pageProducts}
               settings={settings}
-              compact={settings.layout > 2}
+              compact={isCompactLayout(settings)}
             />
           </div>
         </div>
       </div>
 
       <p className="mt-2 text-center text-xs text-gray-500">
-        {products.length.toLocaleString()} products · {settings.layout} tag(s) per page ·{' '}
-        {totalPages.toLocaleString()} page(s) total
+        {products.length.toLocaleString()} products · {settings.gridCols}×{settings.gridRows} (
+        {tagsPerPage} tags/page) · {totalPages.toLocaleString()} page(s) total
       </p>
     </div>
   );

@@ -1,16 +1,14 @@
-import { useState } from 'react';
 import { Tag } from 'lucide-react';
-import type { TagSettings } from '../types/Product';
-import { DEFAULT_TAG_SETTINGS } from '../types/Product';
 import { useExcel } from '../hooks/useExcel';
 import { usePrint } from '../hooks/usePrint';
+import { useTagSettings } from '../hooks/useTagSettings';
 import { UploadExcel } from '../components/UploadExcel';
 import { Toolbar } from '../components/Toolbar';
 import { Preview, PreviewPages } from '../components/Preview';
 import { PrintButton } from '../components/PrintButton';
 
 export function Dashboard() {
-  const [settings, setSettings] = useState<TagSettings>(DEFAULT_TAG_SETTINGS);
+  const { settings, setSettings, saveConfiguration, resetConfiguration, notice } = useTagSettings();
   const { products, error, warning, fileName, loading, processFile, clearProducts } = useExcel();
   const { printRef, print, printing } = usePrint();
 
@@ -44,7 +42,13 @@ export function Dashboard() {
           </section>
 
           <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-            <Toolbar settings={settings} onChange={setSettings} />
+            <Toolbar
+              settings={settings}
+              onChange={setSettings}
+              onSave={saveConfiguration}
+              onReset={resetConfiguration}
+              notice={notice}
+            />
           </section>
 
           <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">

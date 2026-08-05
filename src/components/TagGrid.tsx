@@ -10,7 +10,7 @@ interface TagGridProps {
 }
 
 function TagGridComponent({ products, settings, compact = false }: TagGridProps) {
-  const { cols, rows } = getLayoutGrid(settings.layout);
+  const { cols, rows } = getLayoutGrid(settings);
   const slots = cols * rows;
 
   return (
@@ -19,19 +19,28 @@ function TagGridComponent({ products, settings, compact = false }: TagGridProps)
       style={{
         gridTemplateColumns: `repeat(${cols}, 1fr)`,
         gridTemplateRows: `repeat(${rows}, 1fr)`,
-        padding: 8,
-        gap: 8,
+        padding: settings.pageGap,
+        gap: settings.pageGap,
       }}
     >
       {Array.from({ length: slots }).map((_, index) => {
         const product = products[index];
         return (
-          <div key={index} className="min-h-0 min-w-0 overflow-hidden">
+          <div
+            key={index}
+            className="flex min-h-0 min-w-0 items-center justify-center overflow-hidden"
+          >
             {product ? (
-              <ProductTag product={product} settings={settings} compact={compact} />
-            ) : (
-              <div className="h-full w-full" />
-            )}
+              <div
+                className="min-h-0 min-w-0"
+                style={{
+                  width: `${settings.tagWidthPercent}%`,
+                  height: `${settings.tagHeightPercent}%`,
+                }}
+              >
+                <ProductTag product={product} settings={settings} compact={compact} />
+              </div>
+            ) : null}
           </div>
         );
       })}

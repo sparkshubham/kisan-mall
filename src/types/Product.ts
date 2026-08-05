@@ -5,8 +5,6 @@ export interface Product {
   salePrice: number;
 }
 
-export type LayoutType = 1 | 2 | 6 | 9 | 12;
-
 export type PaperSize = 'A4';
 
 export interface TagSettings {
@@ -18,12 +16,16 @@ export interface TagSettings {
   productNameFontSize: number;
   productNameWidth: number;
   priceFontSize: number;
+  tagWidthPercent: number;
+  tagHeightPercent: number;
+  pageGap: number;
   borderColor: string;
   borderWidth: number;
   borderRadius: number;
   tagPadding: number;
   paperSize: PaperSize;
-  layout: LayoutType;
+  gridCols: number;
+  gridRows: number;
 }
 
 export const DEFAULT_TAG_SETTINGS: TagSettings = {
@@ -35,25 +37,49 @@ export const DEFAULT_TAG_SETTINGS: TagSettings = {
   productNameFontSize: 40,
   productNameWidth: 100,
   priceFontSize: 32,
+  tagWidthPercent: 100,
+  tagHeightPercent: 100,
+  pageGap: 8,
   borderColor: '#000000',
   borderWidth: 2,
   borderRadius: 12,
   tagPadding: 12,
   paperSize: 'A4',
-  layout: 6,
+  gridCols: 2,
+  gridRows: 3,
 };
 
-export const LAYOUT_OPTIONS: { value: LayoutType; label: string; cols: number; rows: number }[] = [
-  { value: 1, label: '1 Tag', cols: 1, rows: 1 },
-  { value: 2, label: '2 Tags', cols: 1, rows: 2 },
-  { value: 6, label: '6 Tags (2×3)', cols: 2, rows: 3 },
-  { value: 9, label: '9 Tags (3×3)', cols: 3, rows: 3 },
-  { value: 12, label: '12 Tags (3×4)', cols: 3, rows: 4 },
+export const LAYOUT_PRESETS: { label: string; cols: number; rows: number }[] = [
+  { label: '1×1', cols: 1, rows: 1 },
+  { label: '1×2', cols: 1, rows: 2 },
+  { label: '2×3', cols: 2, rows: 3 },
+  { label: '3×3', cols: 3, rows: 3 },
+  { label: '4×3', cols: 4, rows: 3 },
+  { label: '3×4', cols: 3, rows: 4 },
+  { label: '4×4', cols: 4, rows: 4 },
 ];
 
-export function getLayoutGrid(layout: LayoutType): { cols: number; rows: number } {
-  const option = LAYOUT_OPTIONS.find((o) => o.value === layout);
-  return { cols: option?.cols ?? 2, rows: option?.rows ?? 3 };
+export function clampGrid(value: number, min = 1, max = 6): number {
+  return Math.min(max, Math.max(min, Math.round(value) || min));
+}
+
+export function getLayoutGrid(settings: Pick<TagSettings, 'gridCols' | 'gridRows'>): {
+  cols: number;
+  rows: number;
+} {
+  return {
+    cols: clampGrid(settings.gridCols),
+    rows: clampGrid(settings.gridRows),
+  };
+}
+
+export function getTagsPerPage(settings: Pick<TagSettings, 'gridCols' | 'gridRows'>): number {
+  const { cols, rows } = getLayoutGrid(settings);
+  return cols * rows;
+}
+
+export function isCompactLayout(settings: Pick<TagSettings, 'gridCols' | 'gridRows'>): boolean {
+  return getTagsPerPage(settings) > 2;
 }
 
 export function getSavings(mrp: number, salePrice: number): number {
