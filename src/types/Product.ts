@@ -16,6 +16,7 @@ export interface TagSettings {
   priceColor: string;
   discountFontSize: number;
   productNameFontSize: number;
+  productNameWidth: number;
   priceFontSize: number;
   borderColor: string;
   borderWidth: number;
@@ -32,6 +33,7 @@ export const DEFAULT_TAG_SETTINGS: TagSettings = {
   priceColor: '#000000',
   discountFontSize: 72,
   productNameFontSize: 40,
+  productNameWidth: 100,
   priceFontSize: 32,
   borderColor: '#000000',
   borderWidth: 2,

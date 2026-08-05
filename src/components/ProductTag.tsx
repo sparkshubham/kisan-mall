@@ -24,14 +24,8 @@ function ProductTagComponent({
   const discountNumSize = scaleSize(settings.discountFontSize, compact);
   const discountRupeeSize = scaleSize(Math.round(settings.discountFontSize * 0.55), compact);
   const offSize = scaleSize(Math.round(settings.discountFontSize * 0.38), compact);
-  const productSize = Math.min(
-    scaleSize(settings.productNameFontSize, compact),
-    compact ? 24 : 120,
-  );
-  const priceRowSize = Math.min(
-    scaleSize(settings.priceFontSize, compact),
-    compact ? 20 : 120,
-  );
+  const productSize = scaleSize(settings.productNameFontSize, compact);
+  const priceRowSize = scaleSize(settings.priceFontSize, compact);
 
   return (
     <div
@@ -73,11 +67,13 @@ function ProductTagComponent({
 
       <div className="flex items-center justify-center px-1 py-1">
         <p
-          className="tag-product-name w-full text-center font-bold"
+          className="tag-product-name text-center font-bold"
           style={{
             fontSize: productSize,
             color: textColor,
             lineHeight: 1.25,
+            width: `${settings.productNameWidth}%`,
+            maxWidth: `${settings.productNameWidth}%`,
           }}
         >
           {product.productName}

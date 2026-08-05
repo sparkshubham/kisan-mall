@@ -125,7 +125,7 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
 
             <div>
               <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
-                <span>Product Name</span>
+                <span>Product Name Size</span>
                 <span>{formValues.productNameFontSize}px</span>
               </label>
               <div className="flex items-center gap-2">
@@ -143,6 +143,34 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
                   max={120}
                   value={formValues.productNameFontSize ?? 40}
                   onChange={(e) => clampFontSize('productNameFontSize', Number(e.target.value), 16, 120)}
+                  className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
+                <span>Product Name Width</span>
+                <span>{formValues.productNameWidth}%</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min={50}
+                  max={100}
+                  step={1}
+                  {...register('productNameWidth', { valueAsNumber: true })}
+                  className="w-full"
+                />
+                <input
+                  type="number"
+                  min={50}
+                  max={100}
+                  value={formValues.productNameWidth ?? 100}
+                  onChange={(e) => {
+                    const v = Math.min(100, Math.max(50, Number(e.target.value) || 50));
+                    setValue('productNameWidth', v);
+                  }}
                   className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
                 />
               </div>
@@ -183,7 +211,7 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
               <input
                 type="range"
                 min={1}
-                max={16}
+                max={24}
                 step={1}
                 {...register('borderWidth', { valueAsNumber: true })}
                 className="w-full"
@@ -191,10 +219,10 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
               <input
                 type="number"
                 min={1}
-                max={16}
+                max={24}
                 value={formValues.borderWidth ?? 2}
                 onChange={(e) => {
-                  const v = Math.min(16, Math.max(1, Number(e.target.value) || 1));
+                  const v = Math.min(24, Math.max(1, Number(e.target.value) || 1));
                   setValue('borderWidth', v);
                 }}
                 className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
