@@ -22,7 +22,7 @@ export function Dashboard() {
             <Tag className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900">Kisan Tag Generator</h1>
+            <h1 className="text-xl font-bold text-gray-900">Kisan Mall Tag Generator</h1>
             <p className="text-sm text-gray-500">Printable product tags from Excel</p>
           </div>
         </div>
