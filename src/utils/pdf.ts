@@ -3,24 +3,47 @@ import jsPDF from 'jspdf';
 
 const A4_WIDTH_MM = 210;
 const A4_HEIGHT_MM = 297;
+const A4_WIDTH_PX = 794;
+const A4_HEIGHT_PX = 1123;
 
 async function waitForRender(): Promise<void> {
   if (document.fonts?.ready) {
     await document.fonts.ready;
   }
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  await new Promise((resolve) => setTimeout(resolve, 400));
 }
 
+/** Capture on-screen clone — off-screen tags clip text in html2canvas */
 async function capturePage(page: HTMLElement): Promise<HTMLCanvasElement> {
-  return html2canvas(page, {
-    scale: 2,
-    useCORS: true,
-    logging: false,
-    backgroundColor: '#ffffff',
-    width: page.offsetWidth || 794,
-    height: page.offsetHeight || 1123,
-  });
+  const clone = page.cloneNode(true) as HTMLElement;
+  clone.style.position = 'fixed';
+  clone.style.left = '0';
+  clone.style.top = '0';
+  clone.style.width = `${A4_WIDTH_PX}px`;
+  clone.style.height = `${A4_HEIGHT_PX}px`;
+  clone.style.zIndex = '2147483647';
+  clone.style.background = '#ffffff';
+  clone.style.overflow = 'visible';
+  clone.style.boxSizing = 'border-box';
+
+  document.body.appendChild(clone);
+  await waitForRender();
+
+  try {
+    return await html2canvas(clone, {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      backgroundColor: '#ffffff',
+      width: A4_WIDTH_PX,
+      height: A4_HEIGHT_PX,
+      scrollX: 0,
+      scrollY: 0,
+    });
+  } finally {
+    clone.remove();
+  }
 }
 
 export async function exportToPdf(

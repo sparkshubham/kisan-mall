@@ -29,9 +29,8 @@ function ProductTagComponent({
 
   return (
     <div
-      className="tag-dmart grid h-full w-full font-serif"
+      className="tag-dmart flex h-full w-full flex-col font-serif"
       style={{
-        gridTemplateRows: showSavings ? 'auto minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto',
         backgroundColor: settings.backgroundColor,
         borderColor: settings.borderColor,
         borderWidth: settings.borderWidth,
@@ -39,11 +38,10 @@ function ProductTagComponent({
         borderRadius: settings.borderRadius,
         padding: settings.tagPadding,
         color: textColor,
-        overflow: 'hidden',
       }}
     >
       {showSavings && (
-        <div className="flex flex-wrap items-center justify-center gap-x-1 py-0.5 leading-none">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-1 py-0.5 leading-none">
           <span
             className="font-bold font-sans"
             style={{ fontSize: discountRupeeSize, color: textColor, lineHeight: 1 }}
@@ -65,13 +63,13 @@ function ProductTagComponent({
         </div>
       )}
 
-      <div className="flex items-center justify-center px-1 py-1">
+      <div className="tag-name-row flex flex-1 items-center justify-center px-1 py-1">
         <p
           className="tag-product-name text-center font-bold"
           style={{
             fontSize: productSize,
             color: textColor,
-            lineHeight: 1.25,
+            lineHeight: 1.35,
             width: `${settings.productNameWidth}%`,
             maxWidth: `${settings.productNameWidth}%`,
           }}
@@ -82,12 +80,12 @@ function ProductTagComponent({
 
       <div
         className="flex w-full shrink-0 items-end justify-between gap-x-1 px-0.5 pb-0.5"
-        style={{ fontSize: priceRowSize, lineHeight: 1.25 }}
+        style={{ fontSize: priceRowSize, lineHeight: 1.3 }}
       >
-        <span className="shrink-0 text-left font-bold font-sans leading-tight" style={{ color: textColor }}>
+        <span className="shrink-0 text-left font-bold font-sans" style={{ color: textColor }}>
           MRP {formatRupee(product.mrp)}
         </span>
-        <span className="shrink-0 text-right font-bold font-sans leading-tight" style={{ color: textColor }}>
+        <span className="shrink-0 text-right font-bold font-sans" style={{ color: textColor }}>
           {settings.storeName} Price {formatRupee(product.salePrice)}
         </span>
       </div>

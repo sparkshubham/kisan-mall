@@ -28,11 +28,11 @@ function TagGridComponent({ products, settings, compact = false }: TagGridProps)
         return (
           <div
             key={index}
-            className="flex min-h-0 min-w-0 items-center justify-center overflow-hidden"
+            className="flex min-h-0 min-w-0 items-center justify-center"
           >
             {product ? (
               <div
-                className="min-h-0 min-w-0"
+                className="h-full w-full min-h-0 min-w-0"
                 style={{
                   width: `${settings.tagWidthPercent}%`,
                   height: `${settings.tagHeightPercent}%`,

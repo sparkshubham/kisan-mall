@@ -69,14 +69,18 @@
   }
 }
 
-/* Product name — wrap naturally, never clip mid-letter */
+/* Product name — must not clip in PDF (html2canvas breaks overflow:hidden + max-height) */
 .tag-product-name {
   word-break: break-word;
   overflow-wrap: anywhere;
   hyphens: auto;
   display: block;
-  overflow: hidden;
-  max-height: 100%;
+  overflow: visible;
+}
+
+.tag-name-row {
+  overflow: visible;
+  min-height: 1.5em;
 }
 
 /* Off-screen on screen — tag pages only (no UI buttons) */
