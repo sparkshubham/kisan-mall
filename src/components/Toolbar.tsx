@@ -1,18 +1,14 @@
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { RotateCcw, Save } from 'lucide-react';
 import type { TagSettings } from '../types/Product';
 import { TagLayoutSection } from './TagLayoutSection';
 
 interface ToolbarProps {
   settings: TagSettings;
   onChange: (settings: TagSettings) => void;
-  onSave: () => void;
-  onReset: () => void;
-  notice: string | null;
 }
 
-export function Toolbar({ settings, onChange, onSave, onReset, notice }: ToolbarProps) {
+export function Toolbar({ settings, onChange }: ToolbarProps) {
   const { register, watch, setValue } = useForm<TagSettings>({
     defaultValues: settings,
     values: settings,
@@ -267,36 +263,6 @@ export function Toolbar({ settings, onChange, onSave, onReset, notice }: Toolbar
             </label>
             <input type="range" min={4} max={32} {...register('tagPadding', { valueAsNumber: true })} className="w-full" />
           </div>
-        </div>
-
-        <div className="space-y-2 border-t border-gray-200 pt-4">
-          {notice && (
-            <div className="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">
-              {notice}
-            </div>
-          )}
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={onSave}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-            >
-              <Save className="h-4 w-4" />
-              Save Configuration
-            </button>
-            <button
-              type="button"
-              onClick={onReset}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              title="Reset to defaults"
-            >
-              <RotateCcw className="h-4 w-4" />
-              Reset
-            </button>
-          </div>
-          <p className="text-xs text-gray-500">
-            Saved settings load automatically when you open the app again.
-          </p>
         </div>
       </div>
     </div>

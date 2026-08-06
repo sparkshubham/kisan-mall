@@ -81,17 +81,13 @@ function ProductTagComponent({
       </div>
 
       <div
-        className={`flex w-full shrink-0 px-0.5 pb-0.5 ${
-          compact
-            ? 'flex-col items-center gap-0.5 text-center'
-            : 'flex-row flex-wrap items-end justify-between gap-x-2 gap-y-0.5'
-        }`}
+        className="flex w-full shrink-0 items-end justify-between gap-x-1 px-0.5 pb-0.5"
         style={{ fontSize: priceRowSize, lineHeight: 1.25 }}
       >
-        <span className="font-bold font-sans" style={{ color: textColor }}>
+        <span className="shrink-0 text-left font-bold font-sans leading-tight" style={{ color: textColor }}>
           MRP {formatRupee(product.mrp)}
         </span>
-        <span className="font-bold font-sans" style={{ color: textColor }}>
+        <span className="shrink-0 text-right font-bold font-sans leading-tight" style={{ color: textColor }}>
           {settings.storeName} Price {formatRupee(product.salePrice)}
         </span>
       </div>

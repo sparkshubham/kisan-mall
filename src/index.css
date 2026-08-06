@@ -25,6 +25,50 @@
   font-family: Arial, Helvetica, 'Segoe UI', sans-serif;
 }
 
+/* Scrollable left sidebar — config stays reachable while preview stays visible */
+.sidebar-scroll {
+  max-height: calc(100vh - 9.5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-scroll {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 10rem);
+  }
+
+  .preview-panel {
+    position: sticky;
+    top: 1rem;
+    display: flex;
+    max-height: calc(100vh - 10rem);
+    flex-direction: column;
+  }
+}
+
 /* Product name — wrap naturally, never clip mid-letter */
 .tag-product-name {
   word-break: break-word;
@@ -35,13 +79,14 @@
   max-height: 100%;
 }
 
-/* Off-screen but fully rendered — same DOM used for preview, print & PDF */
+/* Off-screen on screen — tag pages only (no UI buttons) */
 .print-only-container {
   position: absolute;
   left: -9999px;
   top: 0;
   width: 210mm;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .print-container {
@@ -54,22 +99,28 @@
   body {
     margin: 0 !important;
     padding: 0 !important;
+    background: #ffffff !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Hide app UI — show only tag pages */
-  .app-shell > header,
-  .app-shell > main {
+  /* Hide entire app UI — only tag pages print */
+  .screen-only {
     display: none !important;
   }
 
   .print-only-container {
+    display: block !important;
     position: static !important;
     left: auto !important;
     top: auto !important;
     width: 100% !important;
-    pointer-events: auto !important;
+    pointer-events: none !important;
+    visibility: visible !important;
+  }
+
+  .print-container {
+    width: 100% !important;
   }
 
   .print-page {

@@ -23,23 +23,6 @@ async function capturePage(page: HTMLElement): Promise<HTMLCanvasElement> {
   });
 }
 
-function preparePrintContainer(container: HTMLElement): () => void {
-  const wrapper = container.closest('.print-only-container') as HTMLElement | null;
-  if (!wrapper) return () => undefined;
-
-  const previous = wrapper.getAttribute('style') ?? '';
-  wrapper.style.cssText =
-    'position:fixed;left:0;top:0;width:210mm;z-index:999999;pointer-events:none;opacity:1;visibility:visible;';
-
-  return () => {
-    if (previous) {
-      wrapper.setAttribute('style', previous);
-    } else {
-      wrapper.removeAttribute('style');
-    }
-  };
-}
-
 export async function exportToPdf(
   container: HTMLElement,
   filename = 'product-tags.pdf',
@@ -53,30 +36,24 @@ export async function exportToPdf(
 
   await waitForRender();
 
-  const restore = preparePrintContainer(container);
+  const pdf = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  });
 
-  try {
-    const pdf = new jsPDF({
-      orientation: 'portrait',
-      unit: 'mm',
-      format: 'a4',
-    });
+  for (let i = 0; i < pages.length; i++) {
+    onProgress?.(i + 1, pages.length);
 
-    for (let i = 0; i < pages.length; i++) {
-      onProgress?.(i + 1, pages.length);
+    const canvas = await capturePage(pages[i]);
+    const imgData = canvas.toDataURL('image/png', 1.0);
 
-      const canvas = await capturePage(pages[i]);
-      const imgData = canvas.toDataURL('image/png', 1.0);
-
-      if (i > 0) {
-        pdf.addPage();
-      }
-
-      pdf.addImage(imgData, 'PNG', 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM);
+    if (i > 0) {
+      pdf.addPage();
     }
 
-    pdf.save(filename);
-  } finally {
-    restore();
+    pdf.addImage(imgData, 'PNG', 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM);
   }
+
+  pdf.save(filename);
 }

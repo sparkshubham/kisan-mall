@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+const PRINT_BODY_CLASS = 'printing-tags';
+
 export function usePrint() {
   const printRef = useRef<HTMLDivElement>(null);
   const [printing, setPrinting] = useState(false);
 
   useEffect(() => {
-    const onAfterPrint = () => setPrinting(false);
+    const onAfterPrint = () => {
+      document.body.classList.remove(PRINT_BODY_CLASS);
+      setPrinting(false);
+    };
     window.addEventListener('afterprint', onAfterPrint);
     return () => window.removeEventListener('afterprint', onAfterPrint);
   }, []);
@@ -25,8 +30,9 @@ export function usePrint() {
       await document.fonts.ready;
     }
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    await new Promise((resolve) => setTimeout(resolve, 400));
+    await new Promise((resolve) => setTimeout(resolve, 300));
 
+    document.body.classList.add(PRINT_BODY_CLASS);
     window.print();
   }, []);
 
