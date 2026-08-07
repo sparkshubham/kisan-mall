@@ -12,6 +12,10 @@ function scaleSize(size: number, compact: boolean): number {
   return compact ? Math.max(10, Math.round(size * 0.48)) : size;
 }
 
+function scaleOffset(offset: number, compact: boolean): number {
+  return compact ? Math.round(offset * 0.48) : offset;
+}
+
 function ProductTagComponent({
   product,
   settings,
@@ -26,6 +30,9 @@ function ProductTagComponent({
   const offSize = scaleSize(Math.round(settings.discountFontSize * 0.38), compact);
   const productSize = scaleSize(settings.productNameFontSize, compact);
   const priceRowSize = scaleSize(settings.priceFontSize, compact);
+  const discountOffset = scaleOffset(settings.discountOffsetY, compact);
+  const nameOffset = scaleOffset(settings.productNameOffsetY, compact);
+  const priceOffset = scaleOffset(settings.priceRowOffsetY, compact);
 
   return (
     <div
@@ -41,7 +48,10 @@ function ProductTagComponent({
       }}
     >
       {showSavings && (
-        <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-1 py-0.5 leading-none">
+        <div
+          className="flex shrink-0 flex-wrap items-center justify-center gap-x-1 py-0.5 leading-none"
+          style={{ marginTop: discountOffset }}
+        >
           <span
             className="font-bold font-sans"
             style={{ fontSize: discountRupeeSize, color: textColor, lineHeight: 1 }}
@@ -54,16 +64,21 @@ function ProductTagComponent({
           >
             {savings.toLocaleString('en-IN')}
           </span>
-          <span
-            className="font-bold font-sans"
-            style={{ fontSize: offSize, color: textColor, lineHeight: 1 }}
-          >
-            Off
-          </span>
+          {settings.discountLabel.trim() !== '' && (
+            <span
+              className="font-bold font-sans"
+              style={{ fontSize: offSize, color: textColor, lineHeight: 1 }}
+            >
+              {settings.discountLabel}
+            </span>
+          )}
         </div>
       )}
 
-      <div className="tag-name-row flex flex-1 items-center justify-center px-1 py-1">
+      <div
+        className="tag-name-row flex flex-1 items-center justify-center px-1 py-1"
+        style={{ marginTop: nameOffset }}
+      >
         <p
           className="tag-product-name text-center font-bold"
           style={{
@@ -78,9 +93,19 @@ function ProductTagComponent({
         </p>
       </div>
 
+      {settings.showSeparatorLine && (
+        <hr
+          className="tag-separator mx-auto w-[92%] shrink-0 border-0 border-t border-solid"
+          style={{
+            borderTopColor: settings.borderColor,
+            borderTopWidth: settings.separatorLineWidth,
+          }}
+        />
+      )}
+
       <div
         className="flex w-full shrink-0 items-end justify-between gap-x-1 px-0.5 pb-0.5"
-        style={{ fontSize: priceRowSize, lineHeight: 1.3 }}
+        style={{ fontSize: priceRowSize, lineHeight: 1.3, marginTop: priceOffset }}
       >
         <span className="shrink-0 text-left font-bold font-sans" style={{ color: textColor }}>
           MRP {formatRupee(product.mrp)}

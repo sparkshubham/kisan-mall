@@ -41,6 +41,19 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
     setValue(field, clamped);
   };
 
+  const clampVerticalOffset = (
+    field: 'discountOffsetY' | 'productNameOffsetY' | 'priceRowOffsetY',
+    value: number,
+  ) => {
+    setValue(field, Math.min(80, Math.max(-80, Math.round(value) || 0)));
+  };
+
+  const formatOffsetLabel = (value: number | undefined) => {
+    const v = value ?? 0;
+    if (v === 0) return '0 (center)';
+    return v > 0 ? `${v}px down` : `${Math.abs(v)}px up`;
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -92,6 +105,36 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
             </div>
           </div>
 
+          <div className="space-y-3 rounded-lg border border-gray-100 bg-gray-50 p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Tag Layout</p>
+
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+              <input
+                type="checkbox"
+                {...register('showSeparatorLine')}
+                className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              />
+              Show line between name and prices
+            </label>
+
+            {formValues.showSeparatorLine && (
+              <div>
+                <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
+                  <span>Separator Line Width</span>
+                  <span>{formValues.separatorLineWidth}px</span>
+                </label>
+                <input
+                  type="range"
+                  min={1}
+                  max={6}
+                  step={1}
+                  {...register('separatorLineWidth', { valueAsNumber: true })}
+                  className="w-full"
+                />
+              </div>
+            )}
+          </div>
+
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700">Background</label>
@@ -117,8 +160,22 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Font Sizes</p>
 
             <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                Discount Label
+              </label>
+              <input
+                {...register('discountLabel')}
+                placeholder="Off"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              />
+              <p className="mt-1 text-xs text-gray-500">
+                Text after savings amount (e.g. Off, Save, Discount). Leave empty to hide.
+              </p>
+            </div>
+
+            <div>
               <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
-                <span>Discount (₹ Off)</span>
+                <span>Discount Size (₹ + amount + label)</span>
                 <span>{formValues.discountFontSize}px</span>
               </label>
               <div className="flex items-center gap-2">
@@ -214,6 +271,86 @@ export function Toolbar({ settings, onChange }: ToolbarProps) {
                   max={120}
                   value={formValues.priceFontSize ?? 32}
                   onChange={(e) => clampFontSize('priceFontSize', Number(e.target.value), 14, 120)}
+                  className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3 rounded-lg border border-gray-100 bg-gray-50 p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Vertical Position</p>
+            <p className="text-xs text-gray-500">Move each section up or down on the tag.</p>
+
+            <div>
+              <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
+                <span>Discount</span>
+                <span>{formatOffsetLabel(formValues.discountOffsetY)}</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min={-80}
+                  max={80}
+                  step={1}
+                  {...register('discountOffsetY', { valueAsNumber: true })}
+                  className="w-full"
+                />
+                <input
+                  type="number"
+                  min={-80}
+                  max={80}
+                  value={formValues.discountOffsetY ?? 0}
+                  onChange={(e) => clampVerticalOffset('discountOffsetY', Number(e.target.value))}
+                  className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
+                <span>Product Name</span>
+                <span>{formatOffsetLabel(formValues.productNameOffsetY)}</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min={-80}
+                  max={80}
+                  step={1}
+                  {...register('productNameOffsetY', { valueAsNumber: true })}
+                  className="w-full"
+                />
+                <input
+                  type="number"
+                  min={-80}
+                  max={80}
+                  value={formValues.productNameOffsetY ?? 0}
+                  onChange={(e) => clampVerticalOffset('productNameOffsetY', Number(e.target.value))}
+                  className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 flex justify-between text-sm font-medium text-gray-700">
+                <span>MRP &amp; Our Price</span>
+                <span>{formatOffsetLabel(formValues.priceRowOffsetY)}</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min={-80}
+                  max={80}
+                  step={1}
+                  {...register('priceRowOffsetY', { valueAsNumber: true })}
+                  className="w-full"
+                />
+                <input
+                  type="number"
+                  min={-80}
+                  max={80}
+                  value={formValues.priceRowOffsetY ?? 0}
+                  onChange={(e) => clampVerticalOffset('priceRowOffsetY', Number(e.target.value))}
                   className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
                 />
               </div>

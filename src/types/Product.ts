@@ -12,10 +12,16 @@ export interface TagSettings {
   storeLogo: string | null;
   backgroundColor: string;
   priceColor: string;
+  discountLabel: string;
   discountFontSize: number;
+  discountOffsetY: number;
   productNameFontSize: number;
+  productNameOffsetY: number;
+  showSeparatorLine: boolean;
+  separatorLineWidth: number;
   productNameWidth: number;
   priceFontSize: number;
+  priceRowOffsetY: number;
   tagWidthPercent: number;
   tagHeightPercent: number;
   pageGap: number;
@@ -33,10 +39,16 @@ export const DEFAULT_TAG_SETTINGS: TagSettings = {
   storeLogo: null,
   backgroundColor: '#ffffff',
   priceColor: '#000000',
+  discountLabel: 'Off',
   discountFontSize: 72,
+  discountOffsetY: 0,
   productNameFontSize: 40,
+  productNameOffsetY: 0,
+  showSeparatorLine: true,
+  separatorLineWidth: 1,
   productNameWidth: 100,
   priceFontSize: 32,
+  priceRowOffsetY: 0,
   tagWidthPercent: 100,
   tagHeightPercent: 100,
   pageGap: 8,
@@ -61,6 +73,10 @@ export const LAYOUT_PRESETS: { label: string; cols: number; rows: number }[] = [
 
 export function clampGrid(value: number, min = 1, max = 6): number {
   return Math.min(max, Math.max(min, Math.round(value) || min));
+}
+
+export function clampOffset(value: number, min = -80, max = 80): number {
+  return Math.min(max, Math.max(min, Math.round(value) || 0));
 }
 
 export function getLayoutGrid(settings: Pick<TagSettings, 'gridCols' | 'gridRows'>): {
